@@ -1,0 +1,42 @@
+name: Build No-Repeat Shuffle APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: 'recursive'
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'microsoft'
+          cache: 'gradle'
+
+      - name: Prepare build environment
+        run: |
+          echo "" >> ./gradle.properties
+          echo "isFullBuild=true" >> ./gradle.properties
+          touch ./local.properties
+
+      - name: Generate aboutLibraries definitions
+        run: ./gradlew exportLibraryDefinitions || true
+
+      - name: Build Debug APK
+        run: ./gradlew :androidApp:assembleDebug --stacktrace
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SimpMusic-ShuffleFix-Debug
+          path: androidApp/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
