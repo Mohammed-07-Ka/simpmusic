@@ -354,8 +354,10 @@ class LibraryDynamicPlaylistViewModel(
                 continuation = null,
             ),
         )
-        if (!mediaPlayerHandler.player.shuffleModeEnabled) {
-            mediaPlayerHandler.onPlayerEvent(PlayerEvent.Shuffle)
+        viewModelScope.launch {
+            if (!mediaPlayerHandler.player.shuffleModeEnabled) {
+                mediaPlayerHandler.onPlayerEvent(PlayerEvent.Shuffle)
+            }
         }
         loadMediaItem(
             firstTrack.toTrack(),

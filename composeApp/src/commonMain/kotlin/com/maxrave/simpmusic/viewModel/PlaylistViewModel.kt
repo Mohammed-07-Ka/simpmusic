@@ -510,8 +510,10 @@ class PlaylistViewModel(
                             continuation = continuation.value,
                         ),
                     )
-                    if (!mediaPlayerHandler.player.shuffleModeEnabled) {
-                        mediaPlayerHandler.onPlayerEvent(PlayerEvent.Shuffle)
+                    viewModelScope.launch {
+                        if (!mediaPlayerHandler.player.shuffleModeEnabled) {
+                            mediaPlayerHandler.onPlayerEvent(PlayerEvent.Shuffle)
+                        }
                     }
                     loadMediaItem(
                         firstTrack,
