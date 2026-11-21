@@ -1,4 +1,4 @@
-name: Build No-Repeat Shuffle APK
+name: Build No-Repeat Shuffle APK (Release)
 
 on:
   workflow_dispatch:
@@ -34,12 +34,12 @@ jobs:
       - name: Generate aboutLibraries definitions
         run: ./gradlew exportLibraryDefinitions || true
 
-      - name: Build Debug APK
-        run: ./gradlew :androidApp:assembleDebug --no-daemon --stacktrace
+      - name: Build Release APK
+        run: ./gradlew :androidApp:assembleRelease --no-daemon --stacktrace
 
-      - name: Upload Debug APK Artifact
+      - name: Upload Release APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SimpMusic-ShuffleFix-Debug
-          path: androidApp/build/outputs/apk/debug/*.apk
+          name: SimpMusic-ShuffleFix-Release
+          path: androidApp/build/outputs/apk/release/*.apk
           if-no-files-found: error
