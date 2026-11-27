@@ -85,11 +85,21 @@ android {
         }
     }
 
+    signingConfigs {
+        create("customRelease") {
+            storeFile = file("simpmusic-release.p12")
+            storePassword = "simpmusic_key"
+            keyAlias = "simpmusic"
+            keyPassword = "simpmusic_key"
+            storeType = "PKCS12"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("customRelease")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
