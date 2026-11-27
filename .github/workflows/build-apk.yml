@@ -6,6 +6,9 @@ on:
     branches:
       - '**'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,6 +39,14 @@ jobs:
 
       - name: Build Release APK
         run: ./gradlew :androidApp:assembleRelease --no-daemon --stacktrace
+
+      - name: Publish GitHub Release (Direct APK Links)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: release-${{ github.run_number }}
+          name: SimpMusic Custom Release (${{ github.run_number }})
+          files: androidApp/build/outputs/apk/release/*.apk
+          make_latest: true
 
       - name: Upload Release APK Artifact
         uses: actions/upload-artifact@v4
