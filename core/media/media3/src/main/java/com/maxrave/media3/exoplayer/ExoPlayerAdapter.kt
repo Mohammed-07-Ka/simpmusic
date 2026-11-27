@@ -463,6 +463,7 @@ class ExoPlayerAdapter(
         // Create list of all indices
         val indices = (0..<mediaItemCount).toMutableList()
 
+        // If we have a current track, keep it at current position
         if (currentIndex in indices) {
             indices.removeAt(currentIndex)
         }
